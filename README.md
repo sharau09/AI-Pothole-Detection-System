@@ -101,7 +101,7 @@ AI-Pothole-Detection-System/
 Clone the repository
 
 ```bash
-git clone https://github.com/USERNAME/AI-Pothole-Detection-System.git
+git clone https://github.com/sharau09/AI-Pothole-Detection-System.git
 ```
 
 Move into the project
