@@ -1,16 +1,20 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <title>Pothole Detection System</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Pothole Detection</title>
 </head>
 <body>
-
-<h1>Pothole Detection System</h1>
-
-<form action="/predict" method="POST" enctype="multipart/form-data">
-    <input type="file" name="image">
-    <button type="submit">Detect</button>
-</form>
-
+  <main>
+    <h1>AI Pothole Detection</h1>
+    <p>Upload a road image for an experimental YOLO detection preview.</p>
+    <form action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data">
+      <label for="image">Road image (JPG, PNG or WEBP; maximum 8 MB)</label>
+      <input id="image" type="file" name="image" accept="image/jpeg,image/png,image/webp" required>
+      <button type="submit">Detect potholes</button>
+    </form>
+    <p><small>Prototype only. Predictions require human review and are not an official road-safety assessment.</small></p>
+  </main>
 </body>
 </html>
