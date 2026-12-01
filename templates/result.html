@@ -1,29 +1,17 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <title>Pothole Detection Result</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pothole Detection Result</title>
 </head>
 <body>
-
-<h1>Detection Result</h1>
-
-<img src="{{ url_for('static', filename='results/' + image) }}" width="800">
-
-<h2>Detection Summary</h2>
-
-<p><strong>Total Potholes Detected:</strong> {{ count }}</p>
-
-<h3>Severity</h3>
-
-<ul>
-{% for s in severity %}
-    <li>{{ s }}</li>
-{% endfor %}
-</ul>
-
-<br>
-
-<a href="/">Upload Another Image</a>
-
+  <main>
+    <h1>Detection Result</h1>
+    <p>Detected objects: {{ count }}</p>
+    <img src="{{ url_for('static', filename='results/' + image) }}" alt="YOLO pothole detection annotation" style="max-width:100%;height:auto">
+    <p><small>Detection output is a model prediction and requires human review. This prototype does not calculate validated damage severity, repair cost, or GPS location.</small></p>
+    <a href="{{ url_for('home') }}">Upload another image</a>
+  </main>
 </body>
 </html>
