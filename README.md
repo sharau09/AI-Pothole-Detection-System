@@ -1,18 +1,12 @@
 # AI Pothole Detection System
 
-A Flask and Ultralytics YOLO prototype that accepts a road image, runs object detection using the committed model, and displays an annotated result with the number of detected objects.
+A computer-vision prototype that uses a YOLO object-detection model behind a Flask interface to inspect uploaded road images and display annotated detections for human review.
 
-## Implemented workflow
-1. Upload a JPG, PNG or WEBP image (maximum 8 MB).
-2. Flask validates the filename and stores it with a unique name.
-3. Ultralytics YOLO runs inference using `model/best.pt`.
-4. The annotated image and detection count are displayed for human review.
-
-## Important limitations
-The current application does **not** implement validated damage-severity classification, repair-priority ranking, cost estimation, GPS capture, Google Maps integration, or AI-generated road reports. Those are future enhancements, not current features. Detection quality depends on the training data and model artifact; verify predictions manually. This prototype is not an official road-safety inspection system.
-
-## Tech stack
-Python · Flask · Ultralytics YOLO · PyTorch · OpenCV · HTML
+## Current workflow
+1. Upload a JPG, PNG or WEBP road image.
+2. The Flask application validates the upload and passes it to the detector.
+3. Ultralytics YOLO runs inference with the configured model artifact.
+4. The application displays an annotated image and detected-object count.
 
 ## Run locally
 ```bash
@@ -20,33 +14,21 @@ git clone https://github.com/sharau09/AI-Pothole-Detection-System.git
 cd AI-Pothole-Detection-System
 python -m venv .venv
 ```
-
-Activate the environment, then install the repository dependencies:
+Activate the environment, install dependencies and start the app:
 ```bash
 pip install -r requirements.txt
 python app.py
 ```
 Open http://127.0.0.1:5000.
 
-## Repository layout
-```text
-AI-Pothole-Detection-System/
-├── app.py
-├── model/best.pt
-├── templates/
-│   ├── index.html
-│   └── result.html
-├── predict.py
-├── predict_details.py
-├── train.py
-└── requirements.txt
-```
+## Tech
+Python · Flask · Ultralytics YOLO · PyTorch · OpenCV · HTML
 
-## Future work
-- Evaluate on a documented, held-out road-damage dataset.
-- Add severity estimation only after defining and validating labels.
-- Add GPS metadata capture with explicit user permission.
-- Generate downloadable reports with traceable evidence.
+## Repository notes
+The current repository contains the Flask upload/inference workflow, prediction scripts, training script, templates and model files. Confirm the configured model path and required model artifact before running. The app's actual detection output depends on the model weights and compatible Ultralytics/PyTorch versions.
+
+## Limitations and next steps
+This prototype does **not** provide validated damage severity, repair-priority ranking, repair-cost estimation, GPS capture, map integration or official road-condition reports. Add these only after defining labels, collecting representative data and evaluating on a held-out road-damage benchmark. Predictions require human review and are not an official road-safety assessment.
 
 ## Author
 **Sharau Jagtap** · [GitHub](https://github.com/sharau09)
